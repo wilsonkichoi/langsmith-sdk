@@ -271,10 +271,6 @@ def _get_stream_wrapper(
             def request_id(self) -> str | None:
                 return self._wrapped.request_id
 
-            async def __anext__(self) -> MessageStreamEvent:
-                aiter = self.__aiter__()
-                return await aiter.__anext__()
-
             async def __aiter__(self) -> AsyncIterator[MessageStreamEvent]:
                 @configured_traceable
                 def traced_iter(**_):
